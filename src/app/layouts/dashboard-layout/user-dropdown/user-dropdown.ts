@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { ZardButtonComponent } from '@/shared/components/button';
 import { ZardDropdownImports } from '@/shared/components/dropdown/dropdown.imports';
-import { AuthService } from '@/services/auth-service';
+import { AuthService } from '@/shared/services/auth-services/auth-service';
 
 /**
  * @return UserDropdown component instance.
@@ -16,14 +16,14 @@ import { AuthService } from '@/services/auth-service';
   providers: [AuthService],
 })
 export class UserDropdown {
-	private authService = inject(AuthService);
-	private router = inject(Router);
+  private authService = inject(AuthService);
+  private router = inject(Router);
 
-	currentUser = signal({ 
-		name: localStorage.getItem('user_name') || 'Benutzer' 
-	});
+  currentUser = signal({
+    name: localStorage.getItem('user_name') || 'Benutzer',
+  });
 
-	log(item: string) {
+  log(item: string) {
     console.log(`${item} clicked`);
   }
 }

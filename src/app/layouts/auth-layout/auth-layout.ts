@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { AuthLayoutService } from '@/services/auth-layout-service';
+import { AuthLayoutService } from '@/shared/services/auth-services/auth-layout-service';
 import { BackgroundImage } from '@/shared/components/background-image/background-image';
 
 @Component({

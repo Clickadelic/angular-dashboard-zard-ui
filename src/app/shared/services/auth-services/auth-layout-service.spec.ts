@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { AuthLayoutService } from './auth-layout-service';
+import { AuthLayoutService } from '@/shared/services/auth-services/auth-layout-service';
 
 describe('AuthLayoutService', () => {
   let service: AuthLayoutService;
