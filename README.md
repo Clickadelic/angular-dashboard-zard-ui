@@ -1,6 +1,7 @@
-# DbkTobiasHoppDe
+# Toby's Dashboard (Angular Version)
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.24.
+It uses Zard UI Library for components.
 
 ## Development server
 
