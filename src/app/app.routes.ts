@@ -1,8 +1,7 @@
 import { Routes } from '@angular/router';
-import { PublicLayout } from './layouts/public-layout/public-layout';
+
 import { AuthLayout } from './layouts/auth-layout/auth-layout';
 import { DashboardLayout } from './layouts/dashboard-layout/dashboard-layout';
-import { ContactFormPage } from './pages/dashboard/contact-form-page/contact-form-page';
 
 import { ForgotPasswordPage } from './pages/auth/forgot-password-page/forgot-password-page';
 import { LoginPage } from './pages/auth/login-page/login-page';
@@ -12,22 +11,19 @@ import { authGuard } from './guards/auth.guard';
 
 import { DashboardPage } from './pages/dashboard/dashboard-page/dashboard-page';
 import { ComponentLibraryPage } from './pages/dashboard/component-library-page/component-library-page';
-import { IndexPage } from './pages/index-page/index-page';
+import { ContactFormPage } from './pages/dashboard/contact-form-page/contact-form-page';
 import { SettingsPage } from './pages/dashboard/settings-page/settings-page';
 import { CustomersPage } from './pages/dashboard/customers-page/customers-page';
 import { ContractsPage } from './pages/dashboard/contracts-page/contracts-page';
 
 export const routes: Routes = [
+  // Root redirect
   {
     path: '',
-    component: PublicLayout,
-    children: [
-      {
-        path: '',
-        component: IndexPage,
-      },
-    ],
+    redirectTo: 'auth/login',
+    pathMatch: 'full',
   },
+
   // Auth Routes
   {
     path: 'auth',
@@ -47,47 +43,44 @@ export const routes: Routes = [
       },
     ],
   },
+
+  // Protected Dashboard Routes
   {
-    // Needs Lazyloading
     path: 'dashboard',
     component: DashboardLayout,
     canActivate: [authGuard],
+    canActivateChild: [authGuard],
     children: [
       {
         path: '',
         component: DashboardPage,
-        canActivate: [authGuard],
       },
       {
         path: 'component-library',
         component: ComponentLibraryPage,
-        canActivate: [authGuard],
       },
       {
         path: 'kunden',
         component: CustomersPage,
-        canActivate: [authGuard],
       },
       {
         path: 'vertraege',
         component: ContractsPage,
-        canActivate: [authGuard],
       },
       {
         path: 'kontaktformular',
         component: ContactFormPage,
-        canActivate: [authGuard],
       },
       {
         path: 'einstellungen',
         component: SettingsPage,
-        canActivate: [authGuard],
       },
     ],
   },
-  // Fallback redirect
+
+  // Fallback
   {
     path: '**',
-    redirectTo: '',
+    redirectTo: 'auth/login',
   },
 ];
