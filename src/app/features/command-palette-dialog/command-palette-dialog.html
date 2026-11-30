@@ -1,0 +1,42 @@
+<div class="rounded-xl border bg-background shadow-2xl">
+
+	<z-command #command (zCommandSelected)="onSelect($event)">
+		<z-command-input placeholder="Suche nach Seiten oder Aktionen..." />
+
+		<z-command-list>
+
+			@if (command.isEmpty()) {
+			<div class="py-6 text-center text-sm text-muted-foreground">
+				Keine Ergebnisse gefunden.
+			</div>
+			}
+
+			<z-command-option-group zLabel="Navigation">
+
+				<z-command-option zLabel="Dashboard" zValue="/dashboard" zCommand="Startseite Übersicht" />
+
+				<z-command-option zLabel="Kunden" zValue="/dashboard/kunden" zCommand="Kundenverwaltung" />
+
+				<z-command-option zLabel="Verträge" zValue="/dashboard/vertraege" zCommand="Vertragsverwaltung" />
+
+				<z-command-option zLabel="Kontaktformular" zValue="/dashboard/kontaktformular"
+					zCommand="Nachrichten Anfragen" />
+
+				<z-command-option zLabel="Component Library" zValue="/dashboard/component-library"
+					zCommand="Komponenten UI" />
+
+			</z-command-option-group>
+
+			<z-command-divider />
+
+			<z-command-option-group zLabel="System">
+
+				<z-command-option zLabel="Einstellungen" zValue="/dashboard/einstellungen"
+					zCommand="Settings Konfiguration" />
+
+			</z-command-option-group>
+
+		</z-command-list>
+	</z-command>
+
+</div>
